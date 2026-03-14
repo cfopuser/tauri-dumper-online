@@ -1,0 +1,97 @@
+<div class="min-h-screen bg-[#E4E3E0] text-[#141414] font-sans p-6 md:p-12">
+  <header class="max-w-4xl mx-auto mb-12 border-b border-[#141414] pb-4">
+    <h1 class="text-4xl font-serif italic tracking-tight mb-2">Tauri Dumper Online</h1>
+    <p class="text-sm opacity-60 uppercase tracking-widest">Resource Extraction Utility v1.0</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto">
+    <div 
+      class="border-2 border-dashed border-[#141414] rounded-lg p-12 text-center transition-all duration-200"
+      [class.bg-[#141414]]="isDragging()"
+      [class.text-[#E4E3E0]]="isDragging()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <div class="flex flex-col items-center justify-center space-y-4">
+        <mat-icon class="text-4xl h-12 w-12">upload_file</mat-icon>
+        <div>
+          <p class="text-xl font-medium mb-1">Drop your Tauri executable here</p>
+          <p class="text-sm opacity-60">or click to browse your files</p>
+        </div>
+        
+        <input 
+          type="file" 
+          #fileInput 
+          class="hidden" 
+          (change)="onFileSelected($event)"
+          accept=".exe"
+        >
+        
+        <button 
+          mat-stroked-button 
+          class="!border-[#141414] !text-[#141414] hover:!bg-[#141414] hover:!text-[#E4E3E0] transition-colors"
+          (click)="fileInput.click()"
+          [disabled]="isUploading()"
+        >
+          SELECT .EXE FILE
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 space-y-4">
+      @if (isUploading()) {
+        <div class="bg-white/50 p-4 rounded border border-[#141414]/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs uppercase tracking-wider font-mono">Extracting Resources...</span>
+            <span class="text-xs font-mono">PLEASE WAIT</span>
+          </div>
+          <mat-progress-bar mode="indeterminate" class="!h-1"></mat-progress-bar>
+        </div>
+      }
+
+      @if (error()) {
+        <div class="bg-red-50 border border-red-200 text-red-800 p-4 rounded flex items-start space-x-3">
+          <mat-icon class="text-red-500">error_outline</mat-icon>
+          <div>
+            <p class="font-medium text-sm">Extraction Failed</p>
+            <p class="text-xs opacity-80">{{ error() }}</p>
+          </div>
+        </div>
+      }
+
+      @if (success()) {
+        <div class="bg-green-50 border border-green-200 text-green-800 p-4 rounded flex items-start space-x-3">
+          <mat-icon class="text-green-500">check_circle_outline</mat-icon>
+          <div>
+            <p class="font-medium text-sm">Success</p>
+            <p class="text-xs opacity-80">Resources extracted and download started.</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="border-t border-[#141414] pt-4">
+        <h2 class="font-serif italic text-xl mb-4">How it works</h2>
+        <p class="text-sm leading-relaxed opacity-70">
+          Tauri applications bundle their frontend assets (HTML, CSS, JS) directly into the executable binary. 
+          This tool scans the binary for common Tauri asset signatures and extracts them into a downloadable ZIP archive.
+        </p>
+      </div>
+      <div class="border-t border-[#141414] pt-4">
+        <h2 class="font-serif italic text-xl mb-4">Privacy & Security</h2>
+        <p class="text-sm leading-relaxed opacity-70">
+          Files are processed in-memory on our server and are never stored permanently. 
+          The extraction process is purely heuristic and does not execute the uploaded file.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-4xl mx-auto mt-24 pt-8 border-t border-[#141414]/10 text-center">
+    <p class="text-[10px] uppercase tracking-[0.2em] opacity-40 font-mono">
+      &copy; 2026 Tauri Dumper Online &bull; Open Source Utility
+    </p>
+  </footer>
+</div>

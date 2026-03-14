@@ -1,0 +1,5 @@
+{
+  "name": "Tauri Dumper Online",
+  "description": "Extract frontend resources (HTML, CSS, JS) from Tauri executables (.exe).",
+  "requestFramePermissions": []
+}

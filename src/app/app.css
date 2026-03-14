@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.mat-mdc-button, .mat-mdc-outlined-button, .mat-mdc-stroked-button {
+  border-radius: 0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: 0.1em !important;
+  font-size: 12px !important;
+}
+
+mat-progress-bar {
+  --mdc-linear-progress-active-indicator-color: #141414;
+  --mdc-linear-progress-track-color: rgba(20, 20, 20, 0.1);
+}
+
+/* Custom scrollbar for a technical feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E4E3E0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
