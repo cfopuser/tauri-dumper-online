@@ -29,6 +29,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*.wasm",
+                "input": "node_modules/brotli-dec-wasm/pkg",
+                "output": "v1"
               }
             ],
             "styles": [
